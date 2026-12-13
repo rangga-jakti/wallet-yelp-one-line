@@ -21,6 +21,9 @@ def validate(text):
         raise ValueError("entry must be 1 to 199 characters")
     if "\n" in text:
         raise ValueError("entry must be one line")
+    # The rating is the joke's frame: exactly one filled star.
+    if text.count("\u2605") != 1 or text.count("\u2606") != 4:
+        raise ValueError("rating must be one filled star and four empty")
     # Brief elements: the star rating, the monthly feeding, how fast
     # the money leaves, the two concrete spends only a wallet would
     # remember, and the closing verdict in the wallet's own voice.
